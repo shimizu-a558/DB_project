@@ -1,7 +1,7 @@
 Q1
 CREATE TABLE `departments`(    
 `department_id` INT AUTO_INCREMENT PRIMARY KEY,
-`name` varchar(225) NOt NUll,
+`name` varchar(255) NOt NUll,
 `created_at` timestamp NOt NUll DEFAULT CURRENT_TIMESTAMP,
 `updated_at` timestamp NOt NUll DEFAULT CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP
 );
@@ -10,7 +10,7 @@ Q2
 ALTER TABLE people add department_id INT unsigned AFTER `email`;
 
 Q3追加する部署一覧(departments)
-INSERT INTO `departments` (name,)
+INSERT INTO `departments` (name)
 VALUES
 ('営業'),
 ('開発'),
@@ -58,7 +58,7 @@ UPDATE `people` SET `department_id` = 2 WHERE `person_id` = 4;
 UPDATE `people` SET `department_id` = 3 WHERE `person_id` = 6;
 
 Q5
-SELECT DISTINCT `age`, `gender`, `name` FROM people WHERE gender = 1 ORDER BY age DESC;
+SELECT DISTINCT `age` , `name` FROM people WHERE gender = 1 ORDER BY age DESC;
 
 メモ
 DISTINCT＝重複をまとめる
@@ -79,10 +79,10 @@ WHERE
 カラムの部署IDで、１番の「営業」を振り分けられているものを指定。この1はレコードに反映される。
 ORDER BY
   `created_at`;
-レコードがいつ作成された登録日時を記録するカラム。
+レコードがいつ作成された登録日時を記録するカラムをもとにレコードを昇順に並べ替えて表示する文。
 
 Q7
-SELECT `age`, `gender`, `name` FROM people
+SELECT `name` FROM people
 WHERE (gender = 2 AND age BETWEEN 20 AND 29) 
 OR (gender = 1 AND age BETWEEN 40 AND 49
 );
@@ -91,7 +91,7 @@ OR (gender = 1 AND age BETWEEN 40 AND 49
 SELECT `name` FROM people WHERE gender = 2 AND age BETWEEN 20 AND 29;
 SELECT `name` FROM people WHERE gender = 1 AND age BETWEEN 40 AND 49;
 Q8
-SELECT * FROM people WHERE department_id = 1 ORDER BY age DESC;
+SELECT * FROM people WHERE department_id = 1 ORDER BY age ASC;
 
 Q9
 SELECT AVG(age) AS average_age FROM people WHERE gender = 2 AND department_id = 2;
@@ -101,7 +101,22 @@ SELECT AVG(age) AS average_age FROM people GROUP BY gender;
 A. 29.3333 
 
 Q10
-SELECT p.name, d.name, r.content FROM people p INNER JOIN departments d USING (department_id) INNER JOIN reports r USING (person_id);
+SELECT 
+ p.name, 
+ d.name, 
+ r.content 
+FROM 
+ people p 
+INNER JOIN 
+ departments d 
+USING (
+ department_id
+) 
+INNER JOIN 
+ reports r 
+USING (
+ person_id
+);
 
 メモ
 外部結合
@@ -112,6 +127,25 @@ LEFT OUTER JOIN
 INNER JOIN
 単体英字
 P＝people r=reports d=department
+___________________________________________________________
+SELECT
+  p.name AS 名前,←取得するカラム名を表示したい名前に変更
+  d.name AS 部署名,
+  r.content AS 日報の内容
+FROM
+  people p
+INNER JOIN
+  departments d
+USING (
+  department_id
+)
+INNER JOIN
+  reports r
+USING (
+  person_id
+);
+________________________________________________________________
+
 
 Q11
 SELECT p.name FROM people p LEFT OUTER JOIN reports r USING (person_id) WHERE r. report_id is NUll;
